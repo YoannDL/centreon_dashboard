@@ -1,0 +1,209 @@
+/* General Styles */
+body {
+    font-family: 'Roboto', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f9f9f9;
+    color: #333;
+}
+
+header {
+    background: linear-gradient(135deg, #6a11cb, #2575fc);
+    color: #fff;
+    padding: 20px 0;
+    text-align: center;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+header h1 {
+    font-size: 2rem;
+    margin: 0;
+}
+
+/* Container */
+.container {
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 0 20px;
+}
+
+/* Card Styles */
+.card {
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+    padding: 20px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 10px rgba(0, 0, 0, 0.15);
+}
+
+.card h3 {
+    margin-top: 0;
+    font-size: 1.5rem;
+    color: #444;
+}
+
+/* Table Styles */
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+    font-size: 0.9rem;
+}
+
+table th,
+table td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+table th {
+    background: #f4f4f4;
+    color: #555;
+}
+
+table tr:nth-child(even) {
+    background: #f9f9f9;
+}
+
+table tr:hover {
+    background: #f1f1f1;
+    cursor: pointer;
+}
+
+/* Button Styles */
+.pagination button {
+    background: #6a11cb;
+    color: #fff;
+    border: none;
+    padding: 10px 15px;
+    margin: 0 5px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.pagination button:hover {
+    background: #2575fc;
+}
+
+.pagination button:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+}
+
+/* Chart Container */
+.chart-container {
+    margin-top: 20px;
+    padding: 10px;
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Spinner Styles */
+#loading-spinner {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.9);
+    z-index: 1000;
+    font-size: 1.5em;
+    color: #6a11cb;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 1.5rem;
+    }
+
+    table {
+        font-size: 0.8rem;
+    }
+
+    .card {
+        padding: 15px;
+    }
+}
+
+/* General Styling */
+body {
+    background-color: #f8f9fa;
+}
+
+header h1 {
+    font-size: 1.8rem;
+}
+
+.logo {
+    border-radius: 50%;
+}
+
+/* Table Styling */
+.table-hover tbody tr:hover {
+    background-color: #f1f1f1;
+}
+
+.table-light th {
+    background-color: #f4f4f4;
+}
+
+/* Chart Containers */
+.card-title {
+    font-size: 1.2rem;
+    color: #444;
+}
+
+/* Loading Spinner */
+#loading-spinner .spinner-border {
+    width: 3rem;
+    height: 3rem;
+    border-width: 0.3rem;
+}
+
+/* Navbar Logo */
+.logo {
+    height: 180px; /* Adjust the height to fit the navbar */
+    max-width: 200px; /* Ensure the logo doesn't exceed its container */
+    border-radius: 8px; /* Optional: Add slight rounding for aesthetics */
+    object-fit: contain; /* Maintain aspect ratio */
+}
+
+/* Adjust header styling to center-align the content */
+header {
+    display: flex;
+    align-items: center;
+    padding: 10px 20px;
+}
+
+header h1 {
+    font-size: 1.8rem;
+    margin-left: 15px; /* Spacing between the logo and text */
+    white-space: nowrap; /* Prevent text from wrapping */
+}
+
+/* Ensure the canvas adapts dynamically */
+#host-chart {
+    width: 100% !important; /* Make it span the full card width */
+    height: 400px !important; /* Increase the height for better visibility */
+}
+
+.chart-container {
+    margin-top: 20px;
+}

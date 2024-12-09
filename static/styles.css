@@ -1,173 +1,57 @@
 /* General Styles */
 body {
+    background-color: #f8f9fa;
     font-family: 'Roboto', sans-serif;
-    margin: 0;
-    padding: 0;
-    background-color: #f9f9f9;
+}
+
+/* Navbar Styles */
+.navbar {
+    padding: 1rem;
+}
+
+.navbar-brand .logo {
+    height: 50px;
+    border-radius: 8px;
+    object-fit: contain;
+}
+
+.navbar-dark.bg-black {
+    background-color: #000 !important;
+}
+
+.navbar-brand span {
+    font-size: 1.5rem;
+    color: #ffffff;
+    font-weight: 500;
+}
+
+/* Card and Badge Styles */
+.card-title {
+    font-size: 1.2rem;
     color: #333;
 }
 
-header {
-    background: linear-gradient(135deg, #6a11cb, #2575fc);
-    color: #fff;
-    padding: 20px 0;
-    text-align: center;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+.badge {
+    font-size: 1rem;
+    padding: 0.5rem 0.75rem;
 }
 
-header h1 {
-    font-size: 2rem;
-    margin: 0;
+/* New Styles */
+#total-services, #critical-services, #critical-warning-over-10, #critical-over-15 {
+    font-size: 1.2rem;
+    padding: 0.25rem 0.5rem;
 }
-
-/* Container */
-.container {
-    max-width: 1200px;
-    margin: 20px auto;
-    padding: 0 20px;
-}
-
-/* Card Styles */
-.card {
-    background: #fff;
-    border-radius: 8px;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-    margin-bottom: 20px;
-    padding: 20px;
-    transition: transform 0.2s, box-shadow 0.2s;
-}
-
-.card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 6px 10px rgba(0, 0, 0, 0.15);
-}
-
-.card h3 {
-    margin-top: 0;
-    font-size: 1.5rem;
-    color: #444;
+#export-btn {
+    margin-bottom: 1rem;
 }
 
 /* Table Styles */
-.table-container {
-    overflow-x: auto;
-}
-
-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-bottom: 20px;
-    font-size: 0.9rem;
-}
-
-table th,
-table td {
-    padding: 12px 15px;
-    text-align: left;
-    border-bottom: 1px solid #ddd;
-}
-
-table th {
-    background: #f4f4f4;
-    color: #555;
-}
-
-table tr:nth-child(even) {
-    background: #f9f9f9;
-}
-
-table tr:hover {
-    background: #f1f1f1;
-    cursor: pointer;
-}
-
-/* Button Styles */
-.pagination button {
-    background: #6a11cb;
-    color: #fff;
-    border: none;
-    padding: 10px 15px;
-    margin: 0 5px;
-    border-radius: 4px;
-    cursor: pointer;
-    transition: background 0.3s;
-}
-
-.pagination button:hover {
-    background: #2575fc;
-}
-
-.pagination button:disabled {
-    background: #ccc;
-    cursor: not-allowed;
-}
-
-/* Chart Container */
-.chart-container {
-    margin-top: 20px;
-    padding: 10px;
-    border-radius: 8px;
-    background: #fff;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-}
-
-/* Spinner Styles */
-#loading-spinner {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(255, 255, 255, 0.9);
-    z-index: 1000;
-    font-size: 1.5em;
-    color: #6a11cb;
-}
-
-/* Responsive Design */
-@media (max-width: 768px) {
-    header h1 {
-        font-size: 1.5rem;
-    }
-
-    table {
-        font-size: 0.8rem;
-    }
-
-    .card {
-        padding: 15px;
-    }
-}
-
-/* General Styling */
-body {
-    background-color: #f8f9fa;
-}
-
-header h1 {
-    font-size: 1.8rem;
-}
-
-.logo {
-    border-radius: 50%;
-}
-
-/* Table Styling */
 .table-hover tbody tr:hover {
     background-color: #f1f1f1;
 }
 
 .table-light th {
     background-color: #f4f4f4;
-}
-
-/* Chart Containers */
-.card-title {
-    font-size: 1.2rem;
-    color: #444;
 }
 
 /* Loading Spinner */
@@ -177,33 +61,54 @@ header h1 {
     border-width: 0.3rem;
 }
 
-/* Navbar Logo */
-.logo {
-    height: 180px; /* Adjust the height to fit the navbar */
-    max-width: 200px; /* Ensure the logo doesn't exceed its container */
-    border-radius: 8px; /* Optional: Add slight rounding for aesthetics */
-    object-fit: contain; /* Maintain aspect ratio */
+/* Dark Mode Styles */
+body.dark-mode {
+    background-color: #121212;
+    color: #ffffff;
 }
 
-/* Adjust header styling to center-align the content */
-header {
-    display: flex;
-    align-items: center;
-    padding: 10px 20px;
+body.dark-mode .navbar {
+    background-color: #1f1f1f;
 }
 
-header h1 {
-    font-size: 1.8rem;
-    margin-left: 15px; /* Spacing between the logo and text */
-    white-space: nowrap; /* Prevent text from wrapping */
+body.dark-mode .navbar-brand span {
+    color: #ffffff;
 }
 
-/* Ensure the canvas adapts dynamically */
-#host-chart {
-    width: 100% !important; /* Make it span the full card width */
-    height: 400px !important; /* Increase the height for better visibility */
+body.dark-mode .card {
+    background-color: #1e1e1e;
+    color: #ffffff;
 }
 
-.chart-container {
-    margin-top: 20px;
+body.dark-mode .table {
+    background-color: #1e1e1e;
+    color: #ffffff;
+}
+
+body.dark-mode .table-hover tbody tr:hover {
+    background-color: #333333;
+}
+
+body.dark-mode .badge {
+    color: #ffffff;
+}
+
+body.dark-mode .form-select {
+    background-color: #1e1e1e;
+    color: #ffffff;
+    border-color: #333333;
+}
+
+body.dark-mode .btn {
+    background-color: #333333;
+    color: #ffffff;
+    border-color: #444444;
+}
+
+body.dark-mode .btn:hover {
+    background-color: #444444;
+}
+
+#state-filter {
+    height: auto; /* Adjusts height dynamically based on content */
 }

@@ -1,0 +1,28 @@
+.summary-card { border-left-width: 6px; }
+.summary-label { font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; color: var(--bs-secondary-color); }
+.summary-value { font-size: 1.8rem; font-weight: 600; }
+.status-CRITICAL { border-left-color: var(--bs-danger); }
+.status-WARNING { border-left-color: var(--bs-warning); }
+.status-UNKNOWN { border-left-color: var(--bs-purple, #6f42c1); }
+.status-PENDING { border-left-color: var(--bs-info); }
+.status-OK { border-left-color: var(--bs-success); }
+
+.badge-CRITICAL { background: var(--bs-danger); color: #fff; }
+.badge-WARNING { background: var(--bs-warning); color: #000; }
+.badge-UNKNOWN { background: #6f42c1; color: #fff; }
+.badge-PENDING { background: var(--bs-info); color: #000; }
+.badge-OK { background: var(--bs-success); color: #fff; }
+
+#services tr { cursor: pointer; }
+#services td.output { max-width: 32rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+dialog#detail {
+  width: min(40rem, 92vw);
+  border: 1px solid var(--bs-border-color);
+  border-radius: var(--bs-border-radius-lg);
+  background: var(--bs-body-bg);
+  color: var(--bs-body-color);
+  padding: 1.25rem;
+}
+dialog#detail::backdrop { background: rgb(0 0 0 / .45); }
+dialog#detail dd { word-break: break-word; }

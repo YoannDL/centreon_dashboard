@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Service Monitoring Dashboard</title>
+  <link rel="icon" href="{{ url_for('static', filename='icon.svg') }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ url_for('static', filename='vendor/bootstrap.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body data-refresh-seconds="{{ refresh_seconds }}">
+  <nav class="navbar border-bottom bg-body-tertiary">
+    <div class="container-fluid">
+      <span class="navbar-brand d-flex align-items-center gap-2">
+        <img src="{{ url_for('static', filename='icon.svg') }}" alt="" width="28" height="28">
+        <span>Service Monitoring</span>
+        {% if provider == "mock" %}<span class="badge text-bg-secondary">demo data</span>{% endif %}
+      </span>
+      <div class="d-flex align-items-center gap-3">
+        <small class="text-body-secondary" id="last-updated" aria-live="polite"></small>
+        <div class="form-check form-switch mb-0">
+          <input class="form-check-input" type="checkbox" role="switch" id="auto-refresh" checked>
+          <label class="form-check-label" for="auto-refresh">Auto-refresh</label>
+        </div>
+        <button class="btn btn-outline-secondary btn-sm" type="button" id="theme-toggle" aria-label="Toggle dark mode">Dark mode</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container-fluid py-3">
+    <div class="alert alert-danger d-none" role="alert" id="error-banner"></div>
+
+    <section class="row g-2 mb-3" aria-label="Status summary" id="summary">
+      <div class="col"><div class="card summary-card status-CRITICAL"><div class="card-body"><div class="summary-label">Critical</div><div class="summary-value" data-status="CRITICAL">–</div></div></div></div>
+      <div class="col"><div class="card summary-card status-WARNING"><div class="card-body"><div class="summary-label">Warning</div><div class="summary-value" data-status="WARNING">–</div></div></div></div>
+      <div class="col"><div class="card summary-card status-UNKNOWN"><div class="card-body"><div class="summary-label">Unknown</div><div class="summary-value" data-status="UNKNOWN">–</div></div></div></div>
+      <div class="col"><div class="card summary-card status-PENDING"><div class="card-body"><div class="summary-label">Pending</div><div class="summary-value" data-status="PENDING">–</div></div></div></div>
+      <div class="col"><div class="card summary-card status-OK"><div class="card-body"><div class="summary-label">OK</div><div class="summary-value" data-status="OK">–</div></div></div></div>
+    </section>
+
+    <form class="row g-2 align-items-end mb-3" id="filters">
+      <div class="col-md-3">
+        <label class="form-label" for="host-filter">Host</label>
+        <select class="form-select" id="host-filter"><option value="">All hosts</option></select>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label" for="search">Search</label>
+        <input class="form-control" type="search" id="search" maxlength="200" placeholder="Host, address, service or output">
+      </div>
+      <fieldset class="col-md-4">
+        <legend class="form-label fs-6">Status</legend>
+        <div id="state-filter">
+          <div class="form-check form-check-inline"><input class="form-check-input" type="checkbox" id="st-CRITICAL" value="CRITICAL"><label class="form-check-label" for="st-CRITICAL">Critical</label></div>
+          <div class="form-check form-check-inline"><input class="form-check-input" type="checkbox" id="st-WARNING" value="WARNING"><label class="form-check-label" for="st-WARNING">Warning</label></div>
+          <div class="form-check form-check-inline"><input class="form-check-input" type="checkbox" id="st-UNKNOWN" value="UNKNOWN"><label class="form-check-label" for="st-UNKNOWN">Unknown</label></div>
+          <div class="form-check form-check-inline"><input class="form-check-input" type="checkbox" id="st-PENDING" value="PENDING"><label class="form-check-label" for="st-PENDING">Pending</label></div>
+          <div class="form-check form-check-inline"><input class="form-check-input" type="checkbox" id="st-OK" value="OK"><label class="form-check-label" for="st-OK">OK</label></div>
+        </div>
+      </fieldset>
+      <div class="col-md-1 d-grid">
+        <a class="btn btn-outline-primary" id="export" href="/api/export.csv" download>CSV</a>
+      </div>
+    </form>
+
+    <div class="table-responsive">
+      <table class="table table-hover align-middle">
+        <thead>
+          <tr><th scope="col">Status</th><th scope="col">Host</th><th scope="col">Address</th><th scope="col">Service</th><th scope="col">Output</th><th scope="col">Since</th></tr>
+        </thead>
+        <tbody id="services"></tbody>
+      </table>
+    </div>
+
+    <nav class="d-flex justify-content-between align-items-center" aria-label="Pagination">
+      <small class="text-body-secondary" id="page-info"></small>
+      <div class="btn-group">
+        <button class="btn btn-outline-secondary btn-sm" type="button" id="prev">Previous</button>
+        <button class="btn btn-outline-secondary btn-sm" type="button" id="next">Next</button>
+      </div>
+    </nav>
+  </main>
+
+  <dialog id="detail" aria-labelledby="detail-title">
+    <div class="d-flex justify-content-between align-items-start mb-2">
+      <h2 class="h5 mb-0" id="detail-title">Service</h2>
+      <button class="btn-close" type="button" id="detail-close" aria-label="Close"></button>
+    </div>
+    <dl class="row mb-0" id="detail-body"></dl>
+  </dialog>
+</body>
+</html>
